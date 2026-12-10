@@ -1,9 +1,9 @@
 package io.github.microshatter.untitled_hud.client;
 
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.sounds.SoundEvent;
@@ -49,7 +49,7 @@ public class RenderOverlay implements HudElement {
     private double ghostRegenerateDelaySeconds;
 
     private void playSound(SoundEvent event) {
-        mc.getSoundManager().play(SimpleSoundInstance.forUI(event, 1.0f));
+        mc.getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(event)));
     }
 
     public RenderOverlay() {
@@ -58,7 +58,7 @@ public class RenderOverlay implements HudElement {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, @NonNull DeltaTracker deltaTracker) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
         if (mc.player == null) return;
 
         // Calculate Screen
